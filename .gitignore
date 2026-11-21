@@ -1,0 +1,5 @@
+app_fluxopyme/config/config.local.php
+deploy_infinityfree/
+*.zip
+.DS_Store
+Thumbs.db

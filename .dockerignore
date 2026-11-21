@@ -1,0 +1,10 @@
+.git
+Documentos
+deploy_infinityfree
+tests
+tools
+database
+app_fluxopyme/config/config.local.php
+*.zip
+*.pdf
+*.docx

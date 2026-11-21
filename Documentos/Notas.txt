@@ -1,0 +1,1 @@
+De ser permitido por la rubrica usar patron MVC
