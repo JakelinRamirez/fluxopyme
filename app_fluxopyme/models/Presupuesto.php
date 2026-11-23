@@ -9,7 +9,8 @@ final class Presupuesto
     public static function listar(int $idEmpresa): array
     {
         return DB::all(
-            'SELECT pr.*, pf.anio,
+            'SELECT pr.id_presupuesto, pr.id_empresa, pr.id_periodo, pr.nombre, pr.estado, pr.created_at,
+                    pf.anio,
                     COALESCE(SUM(CASE WHEN cc.grupo = 4 THEN d.monto ELSE 0 END), 0) AS total_ingresos,
                     COALESCE(SUM(CASE WHEN cc.grupo = 5 THEN d.monto ELSE 0 END), 0) AS total_gastos
              FROM presupuestos pr
@@ -17,7 +18,7 @@ final class Presupuesto
              LEFT JOIN presupuesto_detalle d ON d.id_presupuesto = pr.id_presupuesto
              LEFT JOIN cuentas_contables cc ON cc.id_cuenta = d.id_cuenta
              WHERE pr.id_empresa = ?
-             GROUP BY pr.id_presupuesto
+             GROUP BY pr.id_presupuesto, pr.id_empresa, pr.id_periodo, pr.nombre, pr.estado, pr.created_at, pf.anio
              ORDER BY pf.anio DESC',
             [$idEmpresa]
         );

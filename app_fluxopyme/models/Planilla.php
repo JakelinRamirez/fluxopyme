@@ -10,7 +10,9 @@ final class Planilla
     public static function listar(int $idEmpresa): array
     {
         return DB::all(
-            'SELECT p.*, u.nombre AS usuario,
+            'SELECT p.id_planilla, p.id_empresa, p.anio, p.mes, p.estado, p.contabilizada,
+                    p.id_usuario, p.created_at, p.aprobada_at,
+                    u.nombre AS usuario,
                     COUNT(d.id_detalle) AS empleados,
                     COALESCE(SUM(d.salario), 0) AS total_salario,
                     COALESCE(SUM(d.aguinaldo), 0) AS total_aguinaldo,
@@ -21,7 +23,8 @@ final class Planilla
              JOIN usuarios u ON u.id_usuario = p.id_usuario
              LEFT JOIN planilla_detalle d ON d.id_planilla = p.id_planilla
              WHERE p.id_empresa = ?
-             GROUP BY p.id_planilla
+             GROUP BY p.id_planilla, p.id_empresa, p.anio, p.mes, p.estado, p.contabilizada,
+                      p.id_usuario, p.created_at, p.aprobada_at, u.nombre
              ORDER BY p.anio DESC, p.mes DESC',
             [$idEmpresa]
         );
