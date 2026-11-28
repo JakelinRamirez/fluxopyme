@@ -19,16 +19,6 @@
 3. El enlace simbólico `C:\xampp\htdocs\fluxopyme` apunta directamente a `app_fluxopyme/`.
 4. La configuración local de base de datos se encuentra en `app_fluxopyme/config/config.local.php` (base de datos `fluxopyme`).
 
-### Usuarios del sistema (entorno de pruebas)
-| Rol | Empresa asignada | Correo | Contraseña |
-| :--- | :--- | :--- | :--- |
-| **Administrador General** | Todas las empresas (5) | `admin@fluxopyme.com` | `Admin2026!` |
-| **Administrador de Empresa** | Ferretería El Constructor | `gerente@elconstructor.sv` | `Gerente2026!` |
-| **Administrador de Empresa** | Soluciones Digitales Pipil | `gerente@pipil.sv` | `Gerente2026!` |
-| **Contador** | Ferretería El Constructor | `contador@elconstructor.sv` | `Contador2026!` |
-| **Analista financiero** | Ferretería El Constructor | `analista@elconstructor.sv` | `Analista2026!` |
-| **Recursos Humanos** | Ferretería El Constructor | `rrhh@elconstructor.sv` | `Rrhh2026!` |
-| **Consultor** *(solo lectura)* | Ferretería El Constructor | `consultor@elconstructor.sv` | `Consultor2026!` |
 
 ### Regenerar datos y ejecutar pruebas automatizadas
 ```powershell
